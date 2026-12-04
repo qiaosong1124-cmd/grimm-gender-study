@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gender Roles and Female Agency in Selected Grimm Tales</title>
+<style>
+/* SECTION: base */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#131126;--bg2:#1c1836;--panel:#221d42;--panel2:#2a2450;
+  --ink:#f2eefb;--muted:#a99fc9;--gold:#e8b64c;--rose:#e26d8f;--blue:#5aa9e6;
+  --line:rgba(232,182,76,.22);--shadow:0 18px 40px rgba(0,0,0,.45);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  line-height:1.75;overflow-x:clip}
+h1,h2,h3,h4{font-family:Georgia,"Songti SC","SimSun",serif;line-height:1.3;margin:0 0 .5em}
+p{margin:.5em 0}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;position:relative}
+.sec-tag{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--gold);
+  border:1px solid var(--line);border-radius:999px;padding:4px 14px;margin-bottom:14px;text-transform:uppercase}
+.sec-title{font-size:clamp(24px,4vw,34px)}
+.sec-sub{color:var(--muted);max-width:760px;margin-bottom:28px}
+.prose{max-width:78ch}
+.prose p{margin:.7em 0}
+.note{font-size:13px;color:var(--muted);background:rgba(232,182,76,.07);
+  border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0}
+/* SECTION: progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));z-index:60}
+.nav{position:sticky;top:0;z-index:50;background:rgba(19,17,38,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-in{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:10px 16px}
+.brand{font-family:Georgia,serif;font-weight:700;color:var(--gold);white-space:nowrap;font-size:15px}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:13px;
+  padding:8px 12px;border-radius:999px;transition:.25s;min-height:36px;display:flex;align-items:center}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav-links a.on{color:#1c1836;background:var(--gold);font-weight:600}
+/* SECTION: hero */
+#home{padding:0;min-height:92vh;display:flex;flex-direction:column;justify-content:center;overflow:clip;
+  background:radial-gradient(1200px 600px at 70% -10%,#2c2456 0%,var(--bg) 60%)}
+.hero-stage{position:absolute;inset:0;perspective:900px;pointer-events:none}
+.layer{position:absolute;inset:-6%;will-change:transform;transition:transform .12s linear}
+.stars{background-image:
+  radial-gradient(2px 2px at 12% 22%,rgba(255,255,255,.8) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 32% 12%,rgba(255,255,255,.6) 50%,transparent 51%),
+  radial-gradient(2px 2px at 58% 30%,rgba(232,182,76,.8) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 76% 16%,rgba(255,255,255,.7) 50%,transparent 51%),
+  radial-gradient(2px 2px at 88% 40%,rgba(226,109,143,.7) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 45% 45%,rgba(255,255,255,.5) 50%,transparent 51%),
+  radial-gradient(2px 2px at 22% 55%,rgba(232,182,76,.6) 50%,transparent 51%)}
+.moon{position:absolute;top:9%;right:12%;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fdf3d0,#e8b64c 70%);
+  box-shadow:0 0 70px 22px rgba(232,182,76,.28)}
+.castle{position:absolute;bottom:-2px;left:0;right:0;height:34vh;opacity:.9}
+.castle svg{width:100%;height:100%;display:block}
+.hero-in{position:relative;z-index:2;text-align:center;padding:110px 20px 60px}
+.hero-kicker{letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase}
+.hero-title{font-size:clamp(28px,5.4vw,54px);margin:.35em auto .2em;max-width:860px;
+  text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hero-title em{font-style:normal;color:var(--gold)}
+.hero-sub{color:var(--muted);max-width:680px;margin:0 auto;font-size:clamp(14px,2vw,17px)}
+.hero-cta{display:inline-flex;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;
+  border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 10px 24px rgba(0,0,0,.35);
+  transition:transform .25s,box-shadow .25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,0,0,.45)}
+.btn.gold{background:linear-gradient(180deg,#f2c766,var(--gold));color:#241d05;font-weight:700;border:none}
+.scroll-cue{margin-top:44px;color:var(--muted);font-size:12px;letter-spacing:.2em;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+/* SECTION: reveal + tilt + flip */
+.reveal{opacity:0;transform:perspective(900px) translateY(46px) rotateX(9deg);transform-origin:top;
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:perspective(900px) translateY(0) rotateX(0)}
+.tilt{transform-style:preserve-3d;transition:transform .18s ease,box-shadow .3s;will-change:transform}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:18px;color:var(--gold)}
+.card p{font-size:14px;color:#d8d2ec}
+.flip{perspective:1100px;min-height:250px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip-in{position:relative;width:100%;height:100%;min-height:250px;transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:18px;padding:24px;border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:center}
+.face.front{background:linear-gradient(160deg,#332a5e,#221d42)}
+.face.back{background:linear-gradient(160deg,#4a3a20,#2c2410);transform:rotateY(180deg)}
+.face p{font-size:14px;color:#e9e2d2}
+.rq-num{font-family:Georgia,serif;font-size:38px;color:var(--gold);opacity:.9}
+.flip-hint{margin-top:auto;font-size:12px;color:var(--muted);letter-spacing:.1em}
+/* SECTION: methodology */
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step{position:relative;padding-top:18px}
+.step .no{position:absolute;top:-14px;left:20px;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(180deg,#f2c766,var(--gold));color:#241d05;font-weight:800;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(232,182,76,.35);z-index:2}
+.step .card{padding-top:34px;height:100%}
+.who{display:inline-block;font-size:12px;border:1px solid var(--line);color:var(--gold);
+  border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.tbl{margin-top:22px;overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.09)}
+.tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+.tbl th,.tbl td{padding:10px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+.tbl th{background:rgba(232,182,76,.10);color:var(--gold);font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+/* SECTION: stats */
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:26px 0}
+.stat{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:18px;text-align:center;box-shadow:var(--shadow)}
+.stat .v{font-family:Georgia,serif;font-size:clamp(26px,4vw,36px);font-weight:700}
+.stat .v.f{color:var(--rose)}.stat .v.m{color:var(--blue)}
+.stat .k{font-size:12px;color:var(--muted);margin-top:4px}
+/* SECTION: 3d chart */
+.chart-panel{background:linear-gradient(170deg,#262050,#1b1738);border:1px solid rgba(255,255,255,.09);
+  border-radius:22px;padding:26px 22px 30px;box-shadow:var(--shadow)}
+.picker{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.picker select{flex:1 1 240px;min-width:0;min-height:46px;font-size:16px;color:var(--ink);
+  background:var(--panel);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 12px}
+.navbtn{min-width:46px;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:var(--panel);color:var(--gold);font-size:18px;cursor:pointer}
+.navbtn:hover{border-color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.04);color:var(--ink);font-size:13px;cursor:pointer;transition:.25s}
+.chip:hover{border-color:var(--gold);transform:translateY(-2px)}
+.chip.on{background:var(--gold);color:#241d05;font-weight:700;border-color:var(--gold)}
+.stage{perspective:1300px;margin-top:10px;touch-action:pan-y}
+.scene{transform-style:preserve-3d;transition:transform .2s ease;will-change:transform;
+  display:flex;align-items:flex-end;justify-content:center;gap:clamp(40px,10vw,110px);
+  height:330px;padding:64px 30px 0;position:relative;cursor:grab}
+.scene:active{cursor:grabbing}
+.floor{position:absolute;left:6%;right:6%;bottom:-6px;height:120px;
+  background:linear-gradient(180deg,rgba(232,182,76,.10),transparent);
+  transform:rotateX(72deg);transform-origin:bottom;border-radius:12px;pointer-events:none}
+.barcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:96px}
+.barval{font-family:Georgia,serif;font-size:clamp(20px,3vw,28px);font-weight:700;margin-bottom:26px;
+  transition:opacity .4s;white-space:nowrap}
+.barval.f{color:var(--rose)}.barval.m{color:var(--blue)}
+.bar{width:clamp(64px,9vw,92px);height:20px;position:relative;transition:height .9s cubic-bezier(.25,.8,.25,1);
+  border-radius:3px 3px 0 0}
+.bar::before{content:"";position:absolute;top:-14px;left:7px;width:100%;height:14px;
+  transform:skewX(-45deg);transform-origin:bottom;border-radius:3px 3px 0 0}
+.bar::after{content:"";position:absolute;top:-7px;right:-14px;width:14px;height:100%;
+  transform:skewY(-45deg);transform-origin:left;border-radius:0 3px 3px 0}
+.bar.f{background:linear-gradient(180deg,#f08cab,#c94f75)}
+.bar.f::before{background:#f7b3c8}.bar.f::after{background:#a83e60}
+.bar.m{background:linear-gradient(180deg,#7cbef0,#3d84c4)}
+.bar.m::before{background:#a9d4f5}.bar.m::after{background:#2f6ba3}
+.bar.empty{background:rgba(255,255,255,.03);border:2px dashed rgba(90,169,230,.55)}
+.bar.empty::before,.bar.empty::after{display:none}
+.barname{margin-top:22px;font-size:14px;font-weight:600}
+.barn{font-size:12px;color:var(--muted);margin-top:2px;text-align:center}
+.drag-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:14px;letter-spacing:.08em}
+.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.dot.f{background:var(--rose)}.dot.m{background:var(--blue)}
+.agency-mini{text-align:center;font-size:13px;color:var(--muted);margin-top:12px}
+.agency-mini b{color:var(--ink)}
+/* SECTION: figures */
+.figgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:26px}
+.fig{margin:0;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.figimg{background:#f7f4ec;position:relative}
+.figimg img{display:block;width:100%;height:100%;object-fit:contain}
+.figimg.fallback{display:flex;align-items:center;justify-content:center;color:#6b6284;font-size:13px;
+  background:linear-gradient(160deg,#efe9dc,#ddd4c2)}
+.fig figcaption{padding:16px 18px;font-size:13px;color:#d8d2ec}
+.fig figcaption b{color:var(--gold)}
+/* SECTION: donut */
+.agency-flex{display:grid;gap:34px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:820px){.agency-flex{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.donut-stage{perspective:1000px;display:flex;justify-content:center;padding:30px 0}
+.donut3d{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;position:relative;
+  transform:rotateX(52deg) rotateZ(-24deg);transform-style:preserve-3d;transition:transform .25s ease;
+  background:conic-gradient(var(--gold) 0 20.5%,var(--rose) 20.5% 54.7%,var(--blue) 54.7% 100%);
+  box-shadow:0 6px 0 #8a6a25,0 12px 0 #6e5420,0 18px 0 #55411a,0 30px 44px rgba(0,0,0,.55)}
+.donut3d::after{content:"";position:absolute;inset:26%;border-radius:50%;background:var(--bg2);
+  box-shadow:inset 0 8px 18px rgba(0,0,0,.6)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotateZ(24deg);z-index:2;pointer-events:none}
+.donut-center .n{font-family:Georgia,serif;font-size:30px;font-weight:700;color:var(--ink)}
+.donut-center .t{font-size:11px;color:var(--muted)}
+.agency-cards{display:grid;gap:14px}
+.acard{display:flex;align-items:center;gap:16px;background:linear-gradient(165deg,var(--panel2),var(--panel));
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.acard .sw{width:14px;height:44px;border-radius:6px;flex:0 0 auto}
+.acard .lab{font-weight:700}
+.acard .desc{font-size:12px;color:var(--muted)}
+.acard .fig{margin-left:auto;text-align:right;font-family:Georgia,serif;white-space:nowrap}
+.acard .fig b{font-size:22px}
+.acard .fig span{display:block;font-size:12px;color:var(--muted);font-family:inherit}
+/* SECTION: refs + footer */
+.ref-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ref-list li{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:12px;
+  padding:14px 18px;font-size:13px;color:#cfc8e6;font-family:Georgia,serif;overflow-wrap:anywhere}
+.linkrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0 46px;color:var(--muted);font-size:13px}
+.check{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:14px}
+.check div{background:rgba(255,255,255,.03);border-radius:10px;padding:10px 14px}
+.check div::before{content:"✓ ";color:var(--gold);font-weight:700}
+/* SECTION: design drawer + top btn */
+#designBtn{position:fixed;right:18px;bottom:86px;z-index:55;min-height:46px;padding:10px 18px;border-radius:999px;
+  border:1px solid var(--line);background:linear-gradient(180deg,#f2c766,var(--gold));color:#241d05;
+  font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+#drawer{position:fixed;right:0;top:0;bottom:0;width:min(380px,92vw);z-index:70;background:#1e1a3c;
+  border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.5);transform:translateX(105%);
+  transition:transform .4s cubic-bezier(.3,.8,.3,1);padding:24px;overflow-y:auto}
+#drawer.open{transform:translateX(0)}
+#drawer h3{color:var(--gold)}
+#drawer li{font-size:13px;color:var(--muted);margin-bottom:10px}
+#drawerClose{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.15);
+  background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+#topBtn{position:fixed;right:18px;bottom:26px;z-index:55;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);background:var(--panel2);color:var(--gold);font-size:18px;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#topBtn.show{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  section{padding:56px 0}
+  .scene{gap:34px;height:290px;padding:58px 8px 0}
+  .barcol{min-width:84px}
+  .hero-in{padding-top:90px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{transition:none;opacity:1;transform:none}
+  .scroll-cue{animation:none}
+}
+</style>
+</head>
+<body>
+<!-- SECTION: progress -->
+<div id="progress"></div>
+
+<!-- SECTION: nav -->
+<nav class="nav">
+  <div class="nav-in">
+    <span class="brand">Grimm · Gender Study</span>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-sec="home" class="on">Home</a>
+      <a href="#lit" data-sec="lit">Previous Research</a>
+      <a href="#method" data-sec="method">Data and Methods</a>
+      <a href="#gender" data-sec="gender">Results · Decisions</a>
+      <a href="#agency" data-sec="agency">Results · Agency</a>
+      <a href="#discussion" data-sec="discussion">Discussion &amp; Limitations</a>
+      <a href="#refs" data-sec="refs">References</a>
+      <a href="#contrib" data-sec="contrib">Group Contributions</a>
+    </div>
+  </div>
+</nav>
+
+<!-- SECTION: hero -->
+<section id="home">
+  <div class="hero-stage" id="heroStage">
+    <div class="layer stars" data-depth="14"></div>
+    <div class="layer" data-depth="26"><div class="moon"></div></div>
+    <div class="layer castle" data-depth="40">
+      <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="#0d0b1e" d="M0,260 L0,190 L60,190 L60,150 L75,150 L75,120 L90,150 L105,150 L105,190 L180,190 L180,140 L200,140 L200,100 L215,70 L230,100 L230,140 L250,140 L250,190 L340,190 L340,160 L360,160 L360,190 L430,190 L430,120 L450,120 L450,80 L470,45 L490,80 L490,120 L510,120 L510,190 L620,190 L620,150 L650,150 L650,190 L730,190 L730,110 L750,110 L750,70 L770,30 L790,70 L790,110 L810,110 L810,190 L900,190 L900,155 L920,155 L920,190 L1000,190 L1000,130 L1020,130 L1020,90 L1035,60 L1050,90 L1050,130 L1070,130 L1070,190 L1200,190 L1200,260 Z"/>
+        <rect x="466" y="150" width="8" height="14" fill="#e8b64c" opacity=".85"/>
+        <rect x="766" y="140" width="8" height="14" fill="#e8b64c" opacity=".85"/>
+        <rect x="211" y="120" width="7" height="12" fill="#e26d8f" opacity=".8"/>
+        <rect x="1031" y="110" width="7" height="12" fill="#e8b64c" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-in">
+    <div class="hero-kicker">A Digital Humanities Group Project · 30 Selected Grimm Tales</div>
+    <h1 class="hero-title">Gender Roles and <em>Female Agency</em> in Selected Grimm Tales</h1>
+    <p class="hero-sub">Who acts, who decides, and how do stories end? A character-level, quantitative look at initiative and agency in the Brothers Grimm — with an interactive story-by-story comparison.</p>
+    <div class="hero-cta">
+      <a class="btn gold" href="#gender">Explore the Interactive Chart</a>
+      <a class="btn" href="#method">Data and Methods</a>
+    </div>
+    <div class="scroll-cue">SCROLL ↓</div>
+  </div>
+</section>
+
+<!-- SECTION: introduction + RQ -->
+<section id="intro">
+  <div class="wrap">
+    <span class="sec-tag reveal">Introduction</span>
+    <h2 class="sec-title reveal">Introduction &amp; Research Questions</h2>
+    <div class="prose reveal">
+      <p>Fairy tales shape cultural values across generations. The Brothers Grimm's tales feature princesses, princes, stepmothers and witches whose behaviors, relationships and outcomes let us examine how gender roles are constructed in traditional narratives.</p>
+      <p>Feminist scholars have long asked whether female characters are depicted as passive figures dependent on male protection, with marriage as their main source of happiness. Yet some heroines actively alter their own destinies. Do traditional gender expectations apply universally to all characters and stories?</p>
+    </div>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="flip reveal" tabindex="0" role="button" aria-label="Flip to see where RQ1 is answered">
+        <div class="flip-in">
+          <div class="face front"><div class="rq-num">RQ1</div>
+            <h3>What are the differences between male and female characters in terms of proactive behaviors?</h3>
+            <div class="flip-hint">Click to flip ↻</div></div>
+          <div class="face back"><h3>Answered in</h3>
+            <p><b>Results: Gender and Decision-Making</b> — the interactive story-by-story chart and Figures 1–3 compare recorded decision frequencies for 73 female and 69 male individual characters.</p>
+            <div class="flip-hint">Click again to flip back ↻</div></div>
+        </div>
+      </div>
+      <div class="flip reveal" tabindex="0" role="button" aria-label="Flip to see where RQ2 is answered">
+        <div class="flip-in">
+          <div class="face front"><div class="rq-num">RQ2</div>
+            <h3>To what extent can female characters demonstrate agency through decision-making and problem-solving?</h3>
+            <div class="flip-hint">Click to flip ↻</div></div>
+          <div class="face back"><h3>Answered in</h3>
+            <p><b>Results: Female Agency &amp; Outcomes</b> — agency ratings (High / Medium / Low) for the same 73 female individuals, overall and story by story.</p>
+            <div class="flip-hint">Click again to flip back ↻</div></div>
+        </div>
+      </div>
+      <div class="flip reveal" tabindex="0" role="button" aria-label="Flip to see where RQ3 is answered">
+        <div class="flip-in">
+          <div class="face front"><div class="rq-num">RQ3</div>
+            <h3>What is the relationship between female agency and marriage or other story outcomes?</h3>
+            <div class="flip-hint">Click to flip ↻</div></div>
+          <div class="face back"><h3>Answered in</h3>
+            <p><b>Results: Female Agency &amp; Outcomes</b> (cross-tabulation with coded endings) and <b>Discussion and Limitations</b>.</p>
+            <div class="flip-hint">Click again to flip back ↻</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="prose reveal" style="margin-top:22px">
+      <p>We examine 30 selected Grimm tales through manual character annotation and quantitative analysis in Google Colab. The gender comparison uses 73 female and 69 male individual records after excluding seven collective records; the agency and outcome analyses use the same 73 female records. Decision frequency and categorical agency ratings are kept separate, and findings are interpreted as descriptive patterns within this sample.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: literature -->
+<section id="lit">
+  <div class="wrap">
+    <span class="sec-tag reveal">Previous Research</span>
+    <h2 class="sec-title reveal">Previous Research</h2>
+    <p class="sec-sub reveal">Four themes from prior scholarship, ending with the gap this project addresses.</p>
+    <div class="grid g2">
+      <div class="card tilt reveal"><h3>Gender Stereotypes in Grimm's Fairy Tales</h3>
+        <p>Rowe (1979) argues that romantic fairy tales tie female happiness to marriage, domesticity and male protection, rewarding socially defined roles and punishing women who display power (pp. 240–251). Baker-Sperry and Grauerholz (2003) examined 168 tales: female beauty receives considerable attention and is associated with stories' continued popularity — gender expectations travel through recurring narrative patterns.</p></div>
+      <div class="card tilt reveal"><h3>Female Agency and Gender Power Relations</h3>
+        <p>Female agency is the ability to decide, act and influence the story. Rowe (1979) notes active behaviour need not mean independence when actions still lead to socially expected outcomes. Joosen (2007) reads Snow White's magic mirror as a patriarchal voice comparing female beauty (pp. 232–234). Altamimi's (2024) corpus study highlights women who challenge expectations — e.g., the heroine of The Twelve Brothers actively searches for her brothers — so characters should be judged by their actions, not assumed passive.</p></div>
+      <div class="card tilt reveal"><h3>Gender, Behaviour, and Narrative Outcomes</h3>
+        <p>Banks (2020) finds Briar Rose's rewards and punishments gendered: the princess's curiosity brings punishment, the prince's heroism a happy ending. Rowe (1979) adds that marriage can reinforce conventional roles (pp. 249–251) yet need not signal low agency; behaviour and outcomes must be examined separately first.</p></div>
+      <div class="card tilt reveal"><h3>Research Gap</h3>
+        <p>Prior work covers stereotypes, beauty, power and narrative structure, and shows the value of quantitative approaches (Baker-Sperry &amp; Grauerholz, 2003; Altamimi, 2024). We add character-level initiative and agency across 30 tales: decision totals and means by gender, then agency ratings against coded endings — asking whether acting often also means greater control, without assuming female passivity or that marriage implies dependence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: methodology -->
+<section id="method">
+  <div class="wrap">
+    <span class="sec-tag reveal">Data and Methods</span>
+    <h2 class="sec-title reveal">Data and Methods</h2>
+    <p class="sec-sub reveal">Corpus: Member B; screening, coding and analysis: Member A; decision counts: Member C; agency and outcomes: Member D; website and visualisation: Member E.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="no">1</div><div class="card tilt">
+        <span class="who">Corpus &amp; Source</span><h3>30 purposively selected tales</h3>
+        <p>Member B purposively selected 30 tales from the course database for relevance to gender roles and female agency — not a random sample. Corrected KHM identifiers span KHM1–KHM188.</p>
+        <p>The text source is the classroom database, labelled Project Gutenberg eBook 52521 — Olcott's 1927 edition, which draws on Hunt's translation but edits it, including omissions for children (Grimm &amp; Grimm, 1927, Foreword). Its 29 records are distinguished from No. 27, Hans My Hedgehog, checked against a separate Hunt transcription. We analyse the embedded workbook text; full collation is not established. Colab computes all summaries from one data version, carrying story titles into blank cells first.</p></div></div>
+      <div class="step reveal"><div class="no">2</div><div class="card tilt">
+        <span class="who">Character Coding &amp; Evidence</span><h3>142 individual records</h3>
+        <p>Decision frequency measures initiative: Member C totals each gender's Decision column and divides by its own individual-record count. Zeros enter the means; a missing gender is labelled "No record", never mean 0. The measure counts coded decisions without weighting importance or success — one indicator of initiative, not full autonomy.</p>
+        <p>Of 149 gender-coded records (76 female, 73 male), excluding three female and four male collective records leaves 142 individuals: 73 female, 69 male. Excluded female rows: Cinderella's two step-sisters (4 joint decisions), Snow-White and Rose-Red (3), One-Eye and Three-Eyes in Little Two-Eyes (5) — excluded whole, not split. The same exclusions apply to the agency and outcome analyses. Twenty-nine tales have both genders; Mother Holle (female-only) is excluded from the paired story-level comparison. Agency ratings (High / Medium / Low) stay categorical, separate from decision counts.</p></div></div>
+      <div class="step reveal"><div class="no">3</div><div class="card tilt">
+        <span class="who">Cleaning &amp; Quality Control</span><h3>Consistency checks</h3>
+        <p>Metadata checks corrected Hans My Hedgehog to KHM108 and six other title-to-KHM labels using Ashliman's index (Ashliman, 2025); they establish metadata consistency, not coding accuracy. The supplied classroom text remains the reference for interpretation.</p>
+        <p>Quality checks confirm that reported means agree with totals and individual counts, that each story's female sample size matches across analyses, and that the agency distribution and outcome cross-tabulation share the same group totals (15 High, 25 Medium, 33 Low). These checks establish consistency between summaries; they do not independently validate every passage or coding judgement, and no second-coder results are supplied.</p></div></div>
+      <div class="step reveal"><div class="no">4</div><div class="card tilt">
+        <span class="who">Character Outcomes</span><h3>Ending labels kept intact</h3>
+        <p>Agency ratings are cross-tabulated with the supplied Ending strings. Single labels (Marriage, Reward, Punishment, Rescue, Loss) and combinations (e.g., Marriage / Reward; Rescue / Marriage / Reward) each stay separate categories, never collapsed into favourable or unfavourable groups. "No" means unspecified, not negative. Percentages use each agency group's own denominator.</p></div></div>
+    </div>
+    <h3 class="reveal" style="margin-top:34px">Story assignment (Member B's corpus selection)</h3>
+    <div class="tbl reveal">
+      <table>
+        <thead><tr><th>Member</th><th>Stories (No.)</th><th>Titles</th></tr></thead>
+        <tbody>
+          <tr><td>Member A</td><td>1–6</td><td>The Frog Prince; Brother and Sister; Rapunzel; The Star Money; The Fisherman and His Wife; The White Snake</td></tr>
+          <tr><td>Member B</td><td>7–12</td><td>Hansel and Gretel; The Seven Ravens; Cinderella; Clever Elsie; The Six Swans; Little Red Riding Hood</td></tr>
+          <tr><td>Member C</td><td>13–18</td><td>King Thrushbeard; The Gold-Children; Snow White; Rumpelstiltskin; Briar Rose (Sleeping Beauty); The Three Little Men in the Wood</td></tr>
+          <tr><td>Member D</td><td>19–24</td><td>The Golden Bird; The Golden Goose; Mother Holle; Jorinde and Joringel; The Goose-Girl; Spindle, Shuttle, and Needle</td></tr>
+          <tr><td>Member E</td><td>25–30</td><td>The Iron Stove; Snow-White and Rose-Red; Hans My Hedgehog; Little Two-Eyes; The Twelve Dancing Princesses; The House in the Wood</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: gender chart -->
+<section id="gender">
+  <div class="wrap">
+    <span class="sec-tag reveal">Results · Part 1</span>
+    <h2 class="sec-title reveal">Results: Gender and Decision-Making</h2>
+    <p class="sec-sub reveal">Select a story to compare the mean number of recorded proactive decisions for female and male characters, with each gender's sample size shown. Drag the chart to rotate the 3-D view.</p>
+
+    <div class="stats">
+      <div class="stat reveal"><div class="v f" data-count="73">0</div><div class="k">Female individual records (n)</div></div>
+      <div class="stat reveal"><div class="v m" data-count="69">0</div><div class="k">Male individual records (n)</div></div>
+      <div class="stat reveal"><div class="v f" data-count="308">0</div><div class="k">Female total decisions</div></div>
+      <div class="stat reveal"><div class="v m" data-count="286">0</div><div class="k">Male total decisions</div></div>
+    </div>
+
+    <div class="chart-panel reveal">
+      <div class="picker">
+        <button class="navbtn" id="prevBtn" type="button" aria-label="Previous story">‹</button>
+        <select id="storySelect" aria-label="Select a story"></select>
+        <button class="navbtn" id="nextBtn" type="button" aria-label="Next story">›</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="stage">
+        <div class="scene" id="scene">
+          <div class="floor"></div>
+          <div class="barcol">
+            <div class="barval f" id="valF">4.22</div>
+            <div class="bar f" id="barF"></div>
+            <div class="barname" style="color:var(--rose)">Female</div>
+            <div class="barn" id="nF">n = 73 · total 308</div>
+          </div>
+          <div class="barcol">
+            <div class="barval m" id="valM">4.14</div>
+            <div class="bar m" id="barM"></div>
+            <div class="barname" style="color:var(--blue)">Male</div>
+            <div class="barn" id="nM">n = 69 · total 286</div>
+          </div>
+        </div>
+      </div>
+      <div class="drag-hint">Drag left / right to rotate · <span id="scaleNote">Bar scale 0–5 decisions</span></div>
+      <div class="legend">
+        <span><span class="dot f"></span>Female mean decisions per character</span>
+        <span><span class="dot m"></span>Male mean decisions per character</span>
+      </div>
+      <div class="agency-mini" id="agencyMini"></div>
+      <div class="note" id="storyNote"></div>
+    </div>
+
+    <div class="figgrid">
+      <figure class="fig reveal">
+        <div class="figimg" style="aspect-ratio:1500/720"><img data-image="https://agent.qianwen.com/uploads/1176e84fadb0084fbc68bb78e2651b9e.png" alt="Figure 1: total recorded proactive decisions by gender"></div>
+        <figcaption><b>Figure 1. Female characters contribute more total recorded decisions.</b> 73 female characters: 308 decisions; 69 male characters: 286 — 22 more in total. The female sample also has four more characters, so per-character means are compared in Figure 2. (n = 73 / 69; RQ1.)</figcaption>
+      </figure>
+      <figure class="fig reveal">
+        <div class="figimg" style="aspect-ratio:1500/720"><img data-image="https://agent.qianwen.com/uploads/27f2502ec8a599f3e9cf03f36a9d46de.png" alt="Figure 2: mean decisions per character by gender"></div>
+        <figcaption><b>Figure 2. Per character, the means are close.</b> Female 4.22 vs male 4.14 — both about four recorded decisions per character. On this frequency measure the sample shows no general pattern of female passivity. (n = 73 / 69; RQ1.)</figcaption>
+      </figure>
+      <figure class="fig reveal">
+        <div class="figimg" style="aspect-ratio:1740/1840"><img data-image="https://agent.qianwen.com/uploads/0a41810ee4e19334ea77bda2047b05ab.png" alt="Figure 3: story-by-story comparison of which gender has the higher mean"></div>
+        <figcaption><b>Figure 3. Which gender leads varies by story.</b> Of 29 paired tales: female mean higher in 12, male in 16, one tied. Examples: The Fisherman and His Wife 15 vs 8; Jorinde and Joringel 5.5 vs 11. Mother Holle (female-only records) is excluded from the paired comparison. (RQ1.)</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose reveal" style="margin-top:26px">
+      <h3>Interpretation</h3>
+      <p>Females: 308 decisions across 73 characters; males: 286 across 69. The 22-decision gap comes with four more female records; per character the means are 4.22 vs 4.14 (about 0.07 before rounding). Both average roughly four decisions, so this measure shows no general female passivity — nor does it establish statistical equivalence or the absence of other gender inequalities.</p>
+      <p>Direction varies by tale: among the 29 paired stories, female means are higher in 12, male means in 16, one tied. Pooled means weight characters; the 12/16/1 count weights stories. Close pooled means therefore coexist with substantial variation between tales.</p>
+    </div>
+    <div class="linkrow reveal">
+      <a class="btn" href="https://colab.research.google.com/drive/1z8fCQj5kJ_xbcdzvN8Q5UMB52sv6xXTn#scrollTo=422ea0011210" target="_blank" rel="noopener">Decision-count analysis · Google Colab</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: agency -->
+<section id="agency">
+  <div class="wrap">
+    <span class="sec-tag reveal">Results · Part 2</span>
+    <h2 class="sec-title reveal">Results: Female Agency &amp; Outcomes</h2>
+    <p class="sec-sub reveal">Agency ratings for the same 73 female individuals, cross-tabulated with coded endings; percentages use each group's own denominator.</p>
+    <div class="agency-flex">
+      <div class="donut-stage reveal">
+        <div class="donut3d" id="donut">
+          <div class="donut-center"><div class="n">73</div><div class="t">female individuals</div></div>
+        </div>
+      </div>
+      <div class="agency-cards">
+        <div class="acard tilt reveal"><div class="sw" style="background:var(--gold)"></div>
+          <div><div class="lab">High Agency</div><div class="desc">Decisive action that shapes the plot</div></div>
+          <div class="fig"><b>15</b><span>20.5%</span></div></div>
+        <div class="acard tilt reveal"><div class="sw" style="background:var(--rose)"></div>
+          <div><div class="lab">Medium Agency</div><div class="desc">Active decisions within constraints</div></div>
+          <div class="fig"><b>25</b><span>34.2%</span></div></div>
+        <div class="acard tilt reveal"><div class="sw" style="background:var(--blue)"></div>
+          <div><div class="lab">Low Agency</div><div class="desc">Predominantly reactive behaviour</div></div>
+          <div class="fig"><b>33</b><span>45.2%</span></div></div>
+      </div>
+    </div>
+
+    <div class="figgrid">
+      <figure class="fig reveal">
+        <div class="figimg" style="aspect-ratio:1269/1269"><img data-image="https://agent.qianwen.com/uploads/cfb649f19c20b881fcc3c04fe19ba235.png" alt="Figure 1: donut chart of female agency rating distribution"></div>
+        <figcaption><b>Figure 1. Female agency distribution (donut).</b> Low 33 (45.2%), Medium 25 (34.2%), High 15 (20.5%). Low is the largest category but not a majority; 40 characters are Medium or High. Ratings judge action and plot influence, separate from decision counts. (n = 73; RQ2.)</figcaption>
+      </figure>
+      <figure class="fig reveal">
+        <div class="figimg" style="aspect-ratio:1267/1267"><img data-image="https://agent.qianwen.com/uploads/59ea55f1d10d28861c353012a4c08ec1.png" alt="Figure 2: horizontal bar chart of female agency composition by story"></div>
+        <figcaption><b>Figure 2. Agency composition by story.</b> (n = x) gives each tale's coded female individuals. Many tales have only one or two; Brother and Sister (n = 4) and Hansel and Gretel (n = 3) include both highly agentic heroines and highly agentic antagonists. High agency is not moral approval; small-n percentages are sensitive to coding. (30 stories, n = 73; RQ2.)</figcaption>
+      </figure>
+      <figure class="fig reveal">
+        <div class="figimg" style="aspect-ratio:1267/760"><img data-image="https://agent.qianwen.com/uploads/6f63025961f953a8e07fca60d2212224.png" alt="Figure 3: stacked bar chart of agency ratings cross-tabulated with coded endings"></div>
+        <figcaption><b>Figure 3. Agency × coded endings (stacked bars).</b> Denominators: High 15, Medium 25, Low 33. High: Punishment 5/15 (33.3%), Marriage / Reward 3/15 (20.0%), Reward 2/15 (13.3%) — several High records are antagonists. Medium: Marriage / Reward 6/25 (24.0%). Low: No and Punishment each 9/33 (27.3%). "No" = unspecified, not harm; "Loss" is not automatically death; combined labels kept separate. Descriptive comparisons, not causal evidence. (n = 73; RQ3.)</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose reveal" style="margin-top:26px">
+      <h3>The extent of female agency</h3>
+      <p>Of 73 female individuals: Low 33 (45.2%), Medium 25 (34.2%), High 15 (20.5%). Low is the largest category but not a majority — 40 are Medium or High — so most female characters cannot be described as lacking initiative. Ratings cover women only and cannot compare agency across genders; percentages depend on selection and coding.</p>
+      <p>Stories hold one to four female records. Brother and Sister has two High and two Low; Rapunzel one at each level; Hansel and Gretel three High. Agency measures plot influence, not moral approval — heroines and antagonists can share a rating; small-n percentages are coding-sensitive.</p>
+      <h3>Female agency and narrative outcomes</h3>
+      <p>High-agency endings are mixed: Punishment 5/15 (33.3%), Marriage / Reward 3/15 (20.0%), Reward 2/15 (13.3%) — high agency coexists with rewards and adverse treatment, so the most active women do not consistently receive favourable endings. Medium: Marriage / Reward 6/25 (24.0%). Low: No and Punishment each 9/33 (27.3%).</p>
+      <p>These are label comparisons, not causal estimates. "No" is unspecified, not harm; "Loss" is not automatically death. Combined labels stay separate, so broader marriage- or reward-related comparisons need an explicit grouping rule. A marriage ending may coexist with either active choice or dependence.</p>
+    </div>
+    <div class="linkrow reveal">
+      <a class="btn" href="https://colab.research.google.com/drive/1TC8M7xpLjSpd2Wrtr_VwIQNudXE3nrgr?usp=sharing" target="_blank" rel="noopener">Agency &amp; outcome analysis · Google Colab</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: discussion -->
+<section id="discussion">
+  <div class="wrap">
+    <span class="sec-tag reveal">Discussion and Limitations</span>
+    <h2 class="sec-title reveal">Discussion and Limitations</h2>
+    <div class="grid g2">
+      <div class="card tilt reveal"><h3>Overall Discussion</h3>
+        <p>Decision frequencies are similar across genders, with differences in both directions by tale; the largest agency share is Low, yet 40 individuals are Medium/High. Counts do not establish control over events, and outcomes vary across agency groups. The findings qualify broad claims of female passivity and redirect attention to specific actions, constraints and consequences rather than a universal agency–reward link. Future work could extend the corpus beyond this purposive sample, add independent second-coder reliability checks, and harmonise outcome labels before testing associations between agency and endings.</p></div>
+      <div class="card tilt reveal"><h3>Limitations · Sample &amp; Coding</h3>
+        <p>The purposive 30-tale sample cannot represent all Grimm tales. Decision frequency ignores importance, motivation and effectiveness; agency ratings involve interpretation, and no consistently applied count–category relationship or second-coder agreement statistics are supplied. Further review should check joint actions, repeated requests, compelled behaviour and the evidence behind each rating.</p></div>
+      <div class="card tilt reveal"><h3>Limitations · Outcome Labels</h3>
+        <p>Outcome strings combine events differently, and an unspecified outcome differs from observed loss or punishment. Labels need harmonisation before broad claims; raw bar heights reflect unequal group sizes, so comparisons use group-specific denominators. Association would still require character-level interpretation and would not demonstrate causation.</p></div>
+      <div class="card tilt reveal"><h3>Limitations · Texts &amp; Independence</h3>
+        <p>The corpus mixes child-oriented edited texts with a separate Hunt reference for Hans My Hedgehog, so findings concern the supplied versions. Characters within a tale are not independent observations, and one to four female records per story make story-level percentages sensitive to single records. The analysis is descriptive: no causal effects, statistical equivalence or generalisable gender differences are established.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: references -->
+<section id="refs">
+  <div class="wrap">
+    <span class="sec-tag reveal">References</span>
+    <h2 class="sec-title reveal">References</h2>
+    <p class="sec-sub reveal">APA references, analysis notebooks and the project dataset. All links should be accessible to the instructor without login.</p>
+    <ul class="ref-list">
+      <li class="reveal">Altamimi, R. H. (2024). <i>Gender representations in the Grimms' fairy tales: A corpus-based study</i> [Doctoral dissertation, University of Liverpool]. University of Liverpool Repository. <a href="https://doi.org/10.17638/03180542" target="_blank" rel="noopener">https://doi.org/10.17638/03180542</a></li>
+      <li class="reveal">Ashliman, D. L. (2025, January 18). <i>The Grimm brothers' children's and household tales.</i> University of Pittsburgh. <a href="https://sites.pitt.edu/~dash/grimmtales.html" target="_blank" rel="noopener">https://sites.pitt.edu/~dash/grimmtales.html</a></li>
+      <li class="reveal">Baker-Sperry, L., &amp; Grauerholz, L. (2003). The pervasiveness and persistence of the feminine beauty ideal in children's fairy tales. <i>Gender &amp; Society, 17</i>(5), 711–726. <a href="https://doi.org/10.1177/0891243203255605" target="_blank" rel="noopener">https://doi.org/10.1177/0891243203255605</a></li>
+      <li class="reveal">Banks, M. (2020). Rewards and punishments as developing gendered ideologies in Grimm Brothers' Briar Rose. <i>Literator, 41</i>(1), Article a1618. <a href="https://doi.org/10.4102/lit.v41i1.1618" target="_blank" rel="noopener">https://doi.org/10.4102/lit.v41i1.1618</a></li>
+      <li class="reveal">Grimm, J., &amp; Grimm, W. (n.d.). <i>Hans my hedgehog</i> (M. Hunt, Trans.). Seiyaku. <a href="https://www.seiyaku.com/lit/grimm/en/108.html" target="_blank" rel="noopener">https://www.seiyaku.com/lit/grimm/en/108.html</a></li>
+      <li class="reveal">Grimm, J., &amp; Grimm, W. (1927). <i>Grimm's fairy tales</i> (F. J. Olcott, Ed.; R. Cramer, Illus.). The Penn Publishing Company. <a href="https://www.gutenberg.org/ebooks/52521" target="_blank" rel="noopener">https://www.gutenberg.org/ebooks/52521</a></li>
+      <li class="reveal">Joosen, V. (2007). Disenchanting the fairy tale: Retellings of "Snow White" between magic and realism. <i>Marvels &amp; Tales, 21</i>(2), 228–239. <a href="https://digitalcommons.wayne.edu/marvels/vol21/iss2/3/" target="_blank" rel="noopener">https://digitalcommons.wayne.edu/marvels/vol21/iss2/3/</a></li>
+      <li class="reveal">Rowe, K. E. (1979). Feminism and fairy tales. <i>Women's Studies, 6</i>(3), 237–257. <a href="https://doi.org/10.1080/00497878.1979.9978487" target="_blank" rel="noopener">https://doi.org/10.1080/00497878.1979.9978487</a></li>
+    </ul>
+    <div class="linkrow reveal">
+      <a class="btn" href="https://colab.research.google.com/drive/1z8fCQj5kJ_xbcdzvN8Q5UMB52sv6xXTn#scrollTo=422ea0011210" target="_blank" rel="noopener">Colab · Decision counts (C)</a>
+      <a class="btn" href="https://colab.research.google.com/drive/1TC8M7xpLjSpd2Wrtr_VwIQNudXE3nrgr?usp=sharing" target="_blank" rel="noopener">Colab · Agency &amp; outcomes (D)</a>
+    </div>
+    <div class="note reveal">Dataset: the "30 stories" workbook (story texts, assignment sheet and evidence audit) is the project database. For submission, export the character records to data/data.csv inside the zip (coursecode_group#.zip with index.html, data/ and media/); the interactive chart uses the same individual-record data. Colab notebooks above remain shared for verification.</div>
+  </div>
+</section>
+
+<!-- SECTION: contributions -->
+<section id="contrib">
+  <div class="wrap">
+    <span class="sec-tag reveal">Group Contributions</span>
+    <h2 class="sec-title reveal">Group Contributions</h2>
+    <p class="sec-sub reveal">Roles and contributions of each member (contribution statements are not counted towards the wordcount).</p>
+    <div class="tbl reveal">
+      <table>
+        <thead><tr><th>Member</th><th>Role</th><th>Contributions</th></tr></thead>
+        <tbody>
+          <tr><td>Member A</td><td>Writing &amp; methodology</td><td>Introduction and research questions; previous research review; screening, coding rules and analysis design; quality control; discussion and limitations; APA references. Annotated stories 1–6.</td></tr>
+          <tr><td>Member B</td><td>Data collection</td><td>Selected the 30-tale corpus from the course database; compiled story texts, source metadata and the character record workbook. Annotated stories 7–12.</td></tr>
+          <tr><td>Member C</td><td>Decision-count analysis</td><td>Coded decision frequencies; computed gender totals, means and story-level comparisons in Google Colab; produced Figures 1–3 for the decision analysis. Annotated stories 13–18.</td></tr>
+          <tr><td>Member D</td><td>Agency &amp; outcome analysis</td><td>Coded female agency ratings and endings; produced the agency distribution, story-level composition and outcome cross-tabulation in Google Colab. Annotated stories 19–24.</td></tr>
+          <tr><td>Member E</td><td>Website &amp; visualisation integration</td><td>Built and styled the webpage; integrated the interactive story selector and static figures; assembled data and media files; checked links and local viewing. Annotated stories 25–30.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: footer -->
+<footer>
+  <div class="wrap">
+    <b style="color:var(--gold)">提交前全组检查清单（团队内部提示，正式站点可删除本栏）</b>
+    <div class="check">
+      <div>每张图有标题、样本量和解释，并对应一个研究问题</div>
+      <div>C：女 73 / 男 69；总决策 308 / 286；人均 4.22 / 4.14（已核验一致）</div>
+      <div>D：High 15 / Medium 25 / Low 33（20.5% / 34.2% / 45.2%，已核验一致）</div>
+      <div>已删除「显著差异」、因果解释与未经比例比较的结论</div>
+      <div>网站、数据与 Colab 链接老师可访问（数据链接待 E 补充）</div>
+      <div>手机与电脑都能正常阅读；全文另存 Word/PDF 交 Turnitin</div>
+    </div>
+    <p style="margin-top:18px">Data source: project workbook "30 stories" (Evidence Audit sheet). Interactive chart computed from the same individual-record data; collective records excluded as described in Methodology.</p>
+  </div>
+</footer>
+
+<!-- SECTION: design drawer -->
+<button id="designBtn">排版说明</button>
+<div id="drawer" aria-hidden="true">
+  <button id="drawerClose" aria-label="关闭">✕</button>
+  <h3>提交格式核对（按课程 Guidelines）</h3>
+  <ul>
+    <li><b>官方要求不是 Google Sites。</b>Guidelines 要求：单个 zip（命名 coursecode_group#.zip），内含 index.html + data/ + media/ 两个文件夹，用 VS Code Live Preview 本地打开。Google Sites 只可作为后续在线展示，不能替代 zip 提交。</li>
+    <li><b>八个必备标题已对齐：</b>Introduction、Research Question、Previous Research、Data and Methods、Results（两部分）、Discussion and Limitations、References、Group Contributions。</li>
+    <li><b>字数口径：</b>正文 1500–2000 词；参考文献、图注、表格和贡献声明不计入。本页计入部分约 1650 词，达标。</li>
+    <li><b>打包时：</b>本文件重命名为 index.html；六张静态图下载到 media/；数据表导出为 data/data.csv；交互图当前内置数据，也可改为读取 data.csv 或用 Datawrapper iframe。</li>
+    <li><b>版权注意：</b>不要发布版权状态不明的数据；课程提供的语料按课堂许可使用，Gutenberg 文本为公版。</li>
+    <li><b>链接检查：</b>两个 Colab 已分享；数据文件随 zip 提交后老师可本地访问。</li>
+  </ul>
+</div>
+<button id="topBtn" aria-label="回到顶部">↑</button>
+
+<script>
+/* SECTION: data */
+var STORIES=[
+ {no:0,title:"All 30 Stories (Overview)",fN:73,fT:308,mN:69,mT:286,high:15,medium:25,low:33},
+ {no:1,title:"The Frog Prince",fN:1,fT:7,mN:3,mT:10,high:0,medium:1,low:0},
+ {no:2,title:"Brother and Sister",fN:4,fT:31,mN:3,mT:27,high:2,medium:0,low:2},
+ {no:3,title:"Rapunzel",fN:3,fT:20,mN:2,mT:14,high:1,medium:1,low:1},
+ {no:4,title:"The Star Money",fN:1,fT:7,mN:1,mT:1,high:0,medium:1,low:0},
+ {no:5,title:"The Fisherman and His Wife",fN:1,fT:15,mN:2,mT:16,high:1,medium:0,low:0},
+ {no:6,title:"The White Snake",fN:1,fT:7,mN:2,mT:16,high:0,medium:1,low:0},
+ {no:7,title:"Hansel and Gretel",fN:3,fT:16,mN:2,mT:11,high:3,medium:0,low:0},
+ {no:8,title:"The Seven Ravens",fN:1,fT:8,mN:2,mT:5,high:1,medium:0,low:0},
+ {no:9,title:"Cinderella",fN:2,fT:13,mN:2,mT:8,high:0,medium:2,low:0},
+ {no:10,title:"Clever Elsie",fN:2,fT:10,mN:2,mT:8,high:0,medium:1,low:1},
+ {no:11,title:"The Six Swans",fN:3,fT:15,mN:2,mT:8,high:1,medium:2,low:0},
+ {no:12,title:"Little Red Riding Hood",fN:3,fT:9,mN:2,mT:8,high:0,medium:1,low:2},
+ {no:13,title:"King Thrushbeard",fN:1,fT:3,mN:2,mT:2,high:0,medium:1,low:0},
+ {no:14,title:"The Gold-Children",fN:3,fT:4,mN:3,mT:4,high:0,medium:0,low:3},
+ {no:15,title:"Snow White",fN:2,fT:7,mN:2,mT:2,high:1,medium:0,low:1},
+ {no:16,title:"Rumpelstiltskin",fN:1,fT:6,mN:2,mT:2,high:0,medium:1,low:0},
+ {no:17,title:"Briar Rose (Sleeping Beauty)",fN:3,fT:4,mN:2,mT:3,high:0,medium:0,low:3},
+ {no:18,title:"The Three Little Men in the Wood",fN:3,fT:5,mN:1,mT:1,high:0,medium:0,low:3},
+ {no:19,title:"The Golden Bird",fN:1,fT:3,mN:5,mT:31,high:0,medium:1,low:0},
+ {no:20,title:"The Golden Goose",fN:4,fT:4,mN:8,mT:17,high:0,medium:0,low:4},
+ {no:21,title:"Mother Holle",fN:4,fT:21,mN:0,mT:0,high:0,medium:3,low:1},
+ {no:22,title:"Jorinde and Joringel",fN:2,fT:11,mN:1,mT:11,high:1,medium:0,low:1},
+ {no:23,title:"The Goose-Girl",fN:3,fT:17,mN:3,mT:19,high:1,medium:2,low:0},
+ {no:24,title:"Spindle, Shuttle, and Needle",fN:3,fT:13,mN:1,mT:9,high:1,medium:1,low:1},
+ {no:25,title:"The Iron Stove",fN:4,fT:10,mN:2,mT:6,high:1,medium:2,low:1},
+ {no:26,title:"Snow-White and Rose-Red",fN:1,fT:3,mN:2,mT:7,high:0,medium:1,low:0},
+ {no:27,title:"Hans My Hedgehog",fN:3,fT:5,mN:4,mT:16,high:0,medium:0,low:3},
+ {no:28,title:"Little Two-Eyes",fN:3,fT:15,mN:1,mT:4,high:1,medium:1,low:1},
+ {no:29,title:"The Twelve Dancing Princesses",fN:3,fT:8,mN:3,mT:12,high:0,medium:1,low:2},
+ {no:30,title:"The House in the Wood",fN:4,fT:11,mN:2,mT:8,high:0,medium:1,low:3}
+];
+var FEATURED=[0,5,22,21,7,19];
+function avg(t,n){return n>0?(t/n):null}
+function fmt(v){return v==null?"—":(Math.round(v*100)/100).toFixed(2)}
+
+/* SECTION: images */
+document.querySelectorAll("img[data-image]").forEach(function(img){
+  img.addEventListener("error",function(){
+    var box=img.parentElement;
+    img.remove();
+    box.classList.add("fallback");
+    box.textContent="Figure image unavailable — see caption below.";
+  });
+  img.src=img.dataset.image;
+});
+
+/* SECTION: picker + chart */
+var sel=document.getElementById("storySelect");
+STORIES.forEach(function(s,i){
+  var o=document.createElement("option");
+  o.value=String(i);
+  o.textContent=(s.no===0?"":"No. "+s.no+" · ")+s.title;
+  sel.appendChild(o);
+});
+var chips=document.getElementById("chips");
+FEATURED.forEach(function(i){
+  var b=document.createElement("button");
+  b.className="chip";b.type="button";
+  b.textContent=STORIES[i].no===0?"Overview":STORIES[i].title;
+  b.dataset.idx=String(i);
+  b.addEventListener("click",function(){selectStory(i)});
+  chips.appendChild(b);
+});
+var barF=document.getElementById("barF"),barM=document.getElementById("barM");
+var valF=document.getElementById("valF"),valM=document.getElementById("valM");
+var nF=document.getElementById("nF"),nM=document.getElementById("nM");
+var storyNote=document.getElementById("storyNote");
+var scaleNote=document.getElementById("scaleNote");
+var agencyMini=document.getElementById("agencyMini");
+var scene=document.getElementById("scene");
+var cur=0;
+function selectStory(i){
+  cur=i;
+  var s=STORIES[i];
+  sel.value=String(i);
+  Array.prototype.forEach.call(chips.children,function(c){
+    c.classList.toggle("on",parseInt(c.dataset.idx,10)===i);
+  });
+  var fa=avg(s.fT,s.fN),ma=avg(s.mT,s.mN);
+  var scale=Math.max(5,fa||0,ma||0);
+  scaleNote.textContent="Bar scale 0–"+(Math.round(scale*100)/100)+" decisions";
+  barF.style.height=Math.max(18,(fa||0)/scale*210)+"px";
+  valF.textContent=fmt(fa);
+  nF.textContent="n = "+s.fN+" · total "+s.fT;
+  if(s.mN===0){
+    barM.classList.add("empty");
+    barM.style.height="34px";
+    valM.textContent="No record";
+    nM.textContent="n = 0 · not shown as mean 0";
+  }else{
+    barM.classList.remove("empty");
+    barM.style.height=Math.max(18,ma/scale*210)+"px";
+    valM.textContent=fmt(ma);
+    nM.textContent="n = "+s.mN+" · total "+s.mT;
+  }
+  var t;
+  if(s.no===0){
+    t="Overview of all 30 tales: female mean 4.22 decisions (n = 73, total 308); male mean 4.14 (n = 69, total 286). Seven collective records are excluded; zero counts enter the means.";
+  }else{
+    t="No. "+s.no+" · "+s.title+": female mean "+fmt(fa)+" (n = "+s.fN+")";
+    t+= s.mN===0 ? "; no male individual records — labelled \u201CNo record\u201D, not a mean of 0." : "; male mean "+fmt(ma)+" (n = "+s.mN+").";
+    if(s.fN<=2&&s.mN<=2)t+=" Small samples: story-level means are sensitive to single records.";
+  }
+  storyNote.textContent=t;
+  var am="Female agency in this selection — High: "+s.high+" · Medium: "+s.medium+" · Low: "+s.low+" (n = "+s.fN+")";
+  agencyMini.textContent=am;
+}
+sel.addEventListener("change",function(){selectStory(parseInt(sel.value,10))});
+document.getElementById("prevBtn").addEventListener("click",function(){selectStory((cur-1+STORIES.length)%STORIES.length)});
+document.getElementById("nextBtn").addEventListener("click",function(){selectStory((cur+1)%STORIES.length)});
+selectStory(0);
+
+/* SECTION: scene drag rotate */
+var rotY=-14,rotX=10,dragging=false,startX=0,startY=0,baseY=0,baseX=0;
+function applyRot(){scene.style.transform="rotateX("+rotX+"deg) rotateY("+rotY+"deg)"}
+applyRot();
+scene.addEventListener("pointerdown",function(e){
+  dragging=true;startX=e.clientX;startY=e.clientY;baseY=rotY;baseX=rotX;
+  scene.setPointerCapture(e.pointerId);
+});
+scene.addEventListener("pointermove",function(e){
+  if(!dragging)return;
+  var dx=e.clientX-startX,dy=e.clientY-startY;
+  rotY=Math.max(-38,Math.min(38,baseY+dx*0.25));
+  rotX=Math.max(-4,Math.min(26,baseX-dy*0.15));
+  applyRot();
+});
+scene.addEventListener("pointerup",function(){dragging=false});
+scene.addEventListener("pointercancel",function(){dragging=false});
+
+/* SECTION: hero parallax */
+var hero=document.getElementById("home");
+var layers=document.querySelectorAll("#heroStage .layer");
+var fine=window.matchMedia("(pointer:fine)").matches;
+if(fine){
+  hero.addEventListener("pointermove",function(e){
+    var r=hero.getBoundingClientRect();
+    var px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;
+    layers.forEach(function(l){
+      var d=parseFloat(l.dataset.depth)||10;
+      l.style.transform="translate3d("+(-px*d)+"px,"+(-py*d)+"px,0)";
+    });
+  });
+}
+window.addEventListener("scroll",function(){
+  var y=window.scrollY;
+  if(y<window.innerHeight&&!fine){
+    layers.forEach(function(l){
+      var d=parseFloat(l.dataset.depth)||10;
+      l.style.transform="translate3d(0,"+(y*d*0.012)+"px,0)";
+    });
+  }
+},{passive:true});
+
+/* SECTION: tilt cards */
+if(fine){
+  document.querySelectorAll(".tilt").forEach(function(el){
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;
+      el.style.transform="perspective(800px) rotateY("+(px*7)+"deg) rotateX("+(-py*7)+"deg) translateZ(8px)";
+      el.style.boxShadow="0 26px 50px rgba(0,0,0,.55)";
+    });
+    el.addEventListener("pointerleave",function(){
+      el.style.transform="";el.style.boxShadow="";
+    });
+  });
+  var donut=document.getElementById("donut");
+  var dstage=donut.parentElement;
+  dstage.addEventListener("pointermove",function(e){
+    var r=dstage.getBoundingClientRect();
+    var px=(e.clientX-r.left)/r.width-0.5;
+    donut.style.transform="rotateX(52deg) rotateZ("+(-24+px*22)+"deg)";
+  });
+  dstage.addEventListener("pointerleave",function(){
+    donut.style.transform="rotateX(52deg) rotateZ(-24deg)";
+  });
+}
+
+/* SECTION: flip cards */
+document.querySelectorAll(".flip").forEach(function(f){
+  function toggle(){f.classList.toggle("flipped")}
+  f.addEventListener("click",toggle);
+  f.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}
+  });
+});
+
+/* SECTION: reveal + countup */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(en.isIntersecting){
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      if(en.target.hasAttribute("data-count"))countUp(en.target);
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+function countUp(el){
+  if(el.dataset.done)return;el.dataset.done="1";
+  var target=parseInt(el.dataset.count,10),t0=null;
+  function step(ts){
+    if(!t0)t0=ts;
+    var p=Math.min(1,(ts-t0)/1100);
+    el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* SECTION: nav spy + progress + top */
+var navA=document.querySelectorAll("#navLinks a");
+var secIds=["home","lit","method","gender","agency","discussion","refs","contrib"];
+var secs=secIds.map(function(id){return document.getElementById(id)});
+var progress=document.getElementById("progress");
+var topBtn=document.getElementById("topBtn");
+function onScroll(){
+  var h=document.documentElement;
+  var p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  progress.style.width=(p*100)+"%";
+  topBtn.classList.toggle("show",h.scrollTop>600);
+  var curSec="home";
+  secs.forEach(function(s){
+    if(s&&s.getBoundingClientRect().top<window.innerHeight*0.4)curSec=s.id;
+  });
+  if(document.getElementById("intro").getBoundingClientRect().top<window.innerHeight*0.4&&
+     document.getElementById("lit").getBoundingClientRect().top>=window.innerHeight*0.4)curSec="home";
+  navA.forEach(function(a){a.classList.toggle("on",a.dataset.sec===curSec)});
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+
+/* SECTION: drawer */
+var drawer=document.getElementById("drawer");
+document.getElementById("designBtn").addEventListener("click",function(){
+  drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
+});
+document.getElementById("drawerClose").addEventListener("click",function(){
+  drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");
+});
+</script>
+</body>
+</html>
